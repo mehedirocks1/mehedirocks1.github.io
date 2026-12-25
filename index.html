@@ -1,7 +1,81 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Mehedi Hasan (MehediRocks) — Portfolio</title>
-<link rel="canonical" href="https://mehedi-hasan-portfolio-ochre.vercel.app/">
-<meta http-equiv="refresh" content="0; url=https://mehedi-hasan-portfolio-ochre.vercel.app/">
-<script>location.replace('https://mehedi-hasan-portfolio-ochre.vercel.app/');</script>
-</head><body><h1>MehediRocks</h1><p>Redirecting to <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Mehedi Hasan (MehediRocks) portfolio</a>.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka</title>
+<meta name="description" content="Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, Bangladesh, 9+ years. FortiGate, Microsoft 365, WordPress security and open-source security tools. Founder, Infrizo IT Solutions.">
+<link rel="canonical" href="https://mehedirocks1.github.io/">
+<meta property="og:title" content="Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional">
+<meta property="og:description" content="Network &amp; cybersecurity professional in Dhaka, Bangladesh. Open-source security tools, FortiGate, Microsoft 365 and WordPress security.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://mehedirocks1.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mehedi Hasan",
+  "alternateName": "MehediRocks",
+  "url": "https://mehedirocks1.github.io/",
+  "jobTitle": "Network & Cybersecurity Professional",
+  "worksFor": { "@type": "Organization", "name": "Infrizo IT Solutions", "url": "https://infrizo.com" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+  "sameAs": [
+    "https://github.com/mehedirocks1",
+    "https://www.linkedin.com/in/mehediofficials",
+    "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+    "https://infrizo.com"
+  ]
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.25rem}
+.sub{color:#444;margin-top:0}
+a{color:#0b57d0}
+nav a{margin-right:1rem;font-weight:600}
+h2{margin-top:2rem;font-size:1.25rem}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<h1>Mehedi Hasan (MehediRocks)</h1>
+<p class="sub">Network &amp; Cybersecurity Professional | FortiGate, Microsoft 365 &amp; Active Directory | Dhaka, Bangladesh</p>
+<nav>
+<a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Portfolio</a>
+<a href="https://github.com/mehedirocks1">GitHub</a>
+<a href="https://www.linkedin.com/in/mehediofficials">LinkedIn</a>
+<a href="https://infrizo.com">Infrizo IT Solutions</a>
+</nav>
+<p>Mehedi Hasan (MehediRocks) is a network and cybersecurity professional in Dhaka, Bangladesh, with 9+ years securing office networks, Microsoft 365 tenants and WordPress sites. He builds open-source security tools and is the founder of Infrizo IT Solutions.</p>
+
+<h2>Open-source cybersecurity projects</h2>
+<ul>
+<li><a href="https://github.com/mehedirocks1/local-network-auditor">local-network-auditor</a> — LAN discovery, port checks and device inventory reporting, Python standard library only.</li>
+<li><a href="https://github.com/mehedirocks1/wordpress-security-auditor">wordpress-security-auditor</a> — passive WordPress hardening audit for authorized use.</li>
+<li><a href="https://github.com/mehedirocks1/security-headers-scanner">security-headers-scanner</a> — grades CSP, HSTS and HTTP security headers for any URL.</li>
+<li><a href="https://github.com/mehedirocks1/auth-log-analyzer">auth-log-analyzer</a> — SSH brute-force detection from Linux auth.log.</li>
+<li><a href="https://github.com/mehedirocks1/mail-auth-checker">mail-auth-checker</a> — SPF, DKIM, DMARC and MX email-security grading for any domain.</li>
+</ul>
+
+<h2>Your office LAN has devices nobody owns: the 15-minute audit I run first</h2>
+<p>Before I touch a firewall rule on any office network, I run this audit:</p>
+<ol>
+<li><strong>List every device that answers.</strong> Ping-sweep the subnet and read the ARP table. Printers, IP cameras, old NAS boxes and forgotten test PCs show up here. Anything you cannot name is a finding, not a detail.</li>
+<li><strong>Match devices to owners.</strong> Every device needs a human owner and a business reason. &ldquo;It was here before me&rdquo; means nobody patches it, nobody changes its default password, and nobody notices when it starts talking to the internet at 3 a.m.</li>
+<li><strong>Check what is listening.</strong> Scan the common ports: 21, 22, 23, 80, 443, 445, 3389, 8080. Telnet (23) and exposed SMB (445) on a flat office LAN are still the two findings I see most.</li>
+<li><strong>Look for the flat-network problem.</strong> If guest Wi-Fi, staff laptops, printers and the file server share one subnet, one compromised laptop can reach everything. A separate VLAN for printers/cameras and one for guests removes most lateral movement.</li>
+<li><strong>Write it down, with dates.</strong> Keep a dated device inventory: IP, MAC, hostname, owner, open ports, verdict. Next month&rsquo;s scan diffed against it is where rogue devices get caught.</li>
+</ol>
+<p>I maintain an open-source tool that does the discovery, port checks and inventory report in one run: <a href="https://github.com/mehedirocks1/local-network-auditor">github.com/mehedirocks1/local-network-auditor</a>. Run it only on networks you own or are authorized to test.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
