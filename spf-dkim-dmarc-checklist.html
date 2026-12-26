@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop email spoofing of your domain: the SPF, DKIM and DMARC checklist — Mehedi Hasan (MehediRocks)</title>
+<meta name="description" content="A 30-minute SPF, DKIM and DMARC checklist by Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, to stop attackers spoofing your business email domain.">
+<link rel="canonical" href="https://mehedirocks1.github.io/spf-dkim-dmarc-checklist.html">
+<meta property="og:title" content="Stop email spoofing of your domain: the SPF, DKIM and DMARC checklist">
+<meta property="og:description" content="SPF, DKIM and DMARC explained as a practical 30-minute checklist for small businesses, by Mehedi Hasan (MehediRocks).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mehedirocks1.github.io/spf-dkim-dmarc-checklist.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Stop email spoofing of your domain: the SPF, DKIM and DMARC checklist",
+  "datePublished": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Mehedi Hasan",
+    "alternateName": "MehediRocks",
+    "url": "https://mehedirocks1.github.io/",
+    "sameAs": [
+      "https://github.com/mehedirocks1",
+      "https://www.linkedin.com/in/mehediofficials",
+      "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+      "https://infrizo.com"
+    ]
+  }
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.8rem;line-height:1.3}
+.sub{color:#444}
+a{color:#0b57d0}
+code{background:#f0f0f0;padding:.1rem .3rem;border-radius:4px}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}code{background:#222}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<p class="sub"><a href="https://mehedirocks1.github.io/">Mehedi Hasan (MehediRocks)</a> — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh</p>
+<h1>Stop email spoofing of your domain: the SPF, DKIM and DMARC checklist</h1>
+<p>If your business domain has no SPF, DKIM and DMARC records, anyone on the internet can send email that appears to come from your CEO, your accounts team or your support desk. The receiving mail server has no way to prove the message is fake. This is still one of the most common findings I see on small-business domains, and fixing it takes about 30 minutes in your DNS panel.</p>
+
+<h2>1. SPF — who is allowed to send as you</h2>
+<p>SPF is a DNS TXT record listing the servers allowed to send mail for your domain. A typical record for Microsoft 365 looks like <code>v=spf1 include:spf.protection.outlook.com -all</code>. Two rules matter: keep only <strong>one</strong> SPF record per domain (two records invalidate both), and end with <code>-all</code> once you are sure every legitimate sender — website contact forms, invoicing tools, newsletters — is included. Start with <code>~all</code> for a week if you are unsure, then tighten it.</p>
+
+<h2>2. DKIM — a signature receivers can verify</h2>
+<p>DKIM adds a cryptographic signature to every outgoing message. Your mail provider (Microsoft 365, Google Workspace, or your hosting panel) generates the keys; you publish the public key as a DNS record and switch signing on. If someone alters the message in transit or forges it without your private key, verification fails. Enable DKIM for <em>every</em> service that sends as your domain, not just your main mailbox provider — a forgotten newsletter tool without DKIM is the usual reason legitimate mail lands in spam.</p>
+
+<h2>3. DMARC — tell receivers what to do with failures</h2>
+<p>DMARC ties SPF and DKIM together and tells receiving servers what to do when a message fails both: <code>p=none</code> (monitor only), <code>p=quarantine</code> (send to spam) or <code>p=reject</code> (refuse it). Start at <code>p=none</code> with a reporting address (<code>rua=mailto:dmarc@yourdomain</code>) for one to two weeks. The reports show every service sending as your domain, including the ones you forgot. Then move to <code>quarantine</code>, and finally <code>reject</code> — that last step is what actually stops spoofing.</p>
+
+<h2>4. The mistakes that undo all three</h2>
+<ul>
+<li>Multiple SPF records, or an SPF record over the 10-DNS-lookup limit.</li>
+<li>DMARC left at <code>p=none</code> forever — monitoring without enforcement stops nothing.</li>
+<li>Subdomains forgotten: add a DMARC record with <code>sp=reject</code> so attackers cannot spoof <code>billing.yourdomain</code> instead.</li>
+<li>Website forms sending as your domain from the web server, which is in neither SPF nor DKIM.</li>
+</ul>
+
+<h2>Check your domain in one minute</h2>
+<p>I maintain an open-source checker that grades SPF, DKIM, DMARC and MX records for any domain: <a href="https://github.com/mehedirocks1/mail-auth-checker">github.com/mehedirocks1/mail-auth-checker</a>. Run it against your own domain first; if the grade is not clean, the three records above are the fix, in that order.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
