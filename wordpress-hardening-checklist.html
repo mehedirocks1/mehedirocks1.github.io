@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your WordPress site is not hacked yet: 9 settings I check before it is — Mehedi Hasan (MehediRocks)</title>
+<meta name="description" content="Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, shares the 9 WordPress settings he checks first: updates, MFA, file editing, backups, HTTPS, headers and logging.">
+<link rel="canonical" href="https://mehedirocks1.github.io/wordpress-hardening-checklist.html">
+<meta property="og:title" content="Your WordPress site is not hacked yet: 9 settings I check before it is">
+<meta property="og:description" content="Most WordPress compromises start with a setting nobody checked for a year. The short hardening list I work through first.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mehedirocks1.github.io/wordpress-hardening-checklist.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your WordPress site is not hacked yet: 9 settings I check before it is",
+  "datePublished": "2026-12-27",
+  "author": {
+    "@type": "Person",
+    "name": "Mehedi Hasan",
+    "alternateName": "MehediRocks",
+    "url": "https://mehedirocks1.github.io/",
+    "sameAs": [
+      "https://github.com/mehedirocks1",
+      "https://www.linkedin.com/in/mehediofficials",
+      "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+      "https://infrizo.com"
+    ]
+  }
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.25rem}
+.sub{color:#444;margin-top:0}
+a{color:#0b57d0}
+nav a{margin-right:1rem;font-weight:600}
+h2{margin-top:2rem;font-size:1.25rem}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<nav>
+<a href="https://mehedirocks1.github.io/">Mehedi Hasan (MehediRocks)</a>
+<a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Portfolio</a>
+<a href="https://github.com/mehedirocks1">GitHub</a>
+<a href="https://www.linkedin.com/in/mehediofficials">LinkedIn</a>
+<a href="https://infrizo.com">Infrizo IT Solutions</a>
+</nav>
+<h1>Your WordPress site is not hacked yet: 9 settings I check before it is</h1>
+<p class="sub">By Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh · 27 December 2026</p>
+
+<p>Most WordPress compromises I am called about did not start with a zero-day. They started with a setting nobody checked for a year. This is the short list I work through first on a small business site.</p>
+
+<h2>1. Updates, with a backup first</h2>
+<p>WordPress core, themes and plugins on current versions — but take a restorable backup before updating, and remove plugins and themes you no longer use. An inactive plugin is still code on your server.</p>
+
+<h2>2. One admin account per person</h2>
+<p>No shared &ldquo;admin&rdquo; login. Every person gets their own account, least privilege, and former staff accounts are deleted, not just demoted.</p>
+
+<h2>3. MFA on every admin</h2>
+<p>A strong unique password plus multi-factor authentication on all administrator accounts. Password reuse from another breached site is still the easiest way in.</p>
+
+<h2>4. File editing off in wp-admin</h2>
+<p>Disable the built-in theme/plugin file editor (DISALLOW_FILE_EDIT). If an attacker gets a low-privilege session, they should not get a code editor with it.</p>
+
+<h2>5. Login protection</h2>
+<p>Limit login attempts and watch for repeated failures. A sudden spike in failed logins is a signal, not background noise.</p>
+
+<h2>6. HTTPS everywhere, with HSTS</h2>
+<p>Valid certificate, HTTP redirected to HTTPS, and HSTS once you are sure HTTPS works on every subdomain you use.</p>
+
+<h2>7. Backups you have actually restored</h2>
+<p>Automated off-site backups, retained for several days, and a test restore at least once. An untested backup is a hope, not a backup.</p>
+
+<h2>8. Security headers and least-exposure files</h2>
+<p>Sensible headers (X-Content-Type-Options, Referrer-Policy, frame protection), directory listing off, and no publicly reachable backup, .env, or database dump files.</p>
+
+<h2>9. Logging you will actually read</h2>
+<p>Keep admin activity and file-change logging, and review it after updates and after any incident. You cannot investigate what you never recorded.</p>
+
+<p>None of this makes a site unhackable. It removes the easy doors, which is where most real incidents begin. I maintain an open-source passive checker for authorized use: <a href="https://github.com/mehedirocks1/wordpress-security-auditor">github.com/mehedirocks1/wordpress-security-auditor</a>.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
