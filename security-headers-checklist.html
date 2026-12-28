@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A missing security header is not cosmetic: the 20-minute check I run on every business website — Mehedi Hasan (MehediRocks)</title>
+<meta name="description" content="Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, shares the 20-minute security-headers check he runs first: HSTS, CSP, nosniff, clickjacking, referrer and permissions policy.">
+<link rel="canonical" href="https://mehedirocks1.github.io/security-headers-checklist.html">
+<meta property="og:title" content="A missing security header is not cosmetic: the 20-minute check I run on every business website">
+<meta property="og:description" content="Security headers are free, take minutes to add, and each one closes a specific, named attack. The check I run first.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mehedirocks1.github.io/security-headers-checklist.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A missing security header is not cosmetic: the 20-minute check I run on every business website",
+  "datePublished": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "Mehedi Hasan",
+    "alternateName": "MehediRocks",
+    "url": "https://mehedirocks1.github.io/",
+    "sameAs": [
+      "https://github.com/mehedirocks1",
+      "https://www.linkedin.com/in/mehediofficials",
+      "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+      "https://infrizo.com"
+    ]
+  }
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.25rem}
+.sub{color:#444;margin-top:0}
+a{color:#0b57d0}
+nav a{margin-right:1rem;font-weight:600}
+h2{margin-top:2rem;font-size:1.25rem}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<nav>
+<a href="https://mehedirocks1.github.io/">Mehedi Hasan (MehediRocks)</a>
+<a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Portfolio</a>
+<a href="https://github.com/mehedirocks1">GitHub</a>
+<a href="https://www.linkedin.com/in/mehediofficials">LinkedIn</a>
+<a href="https://infrizo.com">Infrizo IT Solutions</a>
+</nav>
+<h1>A missing security header is not cosmetic: the 20-minute check I run on every business website</h1>
+<p class="sub">By Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh · 28 December 2026</p>
+
+<p>Most small business websites I audit pass the obvious tests: HTTPS works, the homepage loads, the contact form sends. Then I look at the response headers, and the same gaps appear again and again. Security headers are free, they take minutes to add, and each one closes a specific, named attack. Here is the check I run first.</p>
+
+<h2>1. Strict-Transport-Security (HSTS)</h2>
+<p>Without it, a visitor&rsquo;s first http:// request can be intercepted and downgraded before the redirect to HTTPS ever happens. Set max-age to at least 31536000 and add includeSubDomains once every subdomain is HTTPS-ready. Only add preload when you are sure, because it is hard to undo.</p>
+
+<h2>2. Content-Security-Policy (CSP)</h2>
+<p>This is the header that limits where scripts, styles and frames may load from, which is what blunts cross-site scripting and injected ads. Start in report-only mode, read the violation reports for a week, then enforce. A CSP copied blindly from another site usually breaks checkout or analytics.</p>
+
+<h2>3. X-Content-Type-Options: nosniff</h2>
+<p>One line. It stops browsers guessing a file&rsquo;s type, which prevents an uploaded image being treated as executable script.</p>
+
+<h2>4. Clickjacking protection</h2>
+<p>Use frame-ancestors &lsquo;self&rsquo; inside CSP (or X-Frame-Options: SAMEORIGIN on older setups) so your login or payment page cannot be framed inside an attacker&rsquo;s page.</p>
+
+<h2>5. Referrer-Policy</h2>
+<p>strict-origin-when-cross-origin keeps full URLs, which sometimes contain tokens or customer IDs, from leaking to every external site your pages link to.</p>
+
+<h2>6. Permissions-Policy</h2>
+<p>Turn off what you do not use: camera=(), microphone=(), geolocation=() unless a feature truly needs them. If a script is ever injected, it inherits fewer powers.</p>
+
+<h2>7. Check the whole site, not just the homepage</h2>
+<p>Headers set on the homepage often vanish on subdomains, staging copies, API responses and error pages. Test the login page, the checkout, and one 404.</p>
+
+<p>I maintain a small open-source scanner that grades these headers for any URL: <a href="https://github.com/mehedirocks1/security-headers-scanner">github.com/mehedirocks1/security-headers-scanner</a>. Run it only on sites you own or are authorized to test, fix one header at a time, and re-scan after each change so you know exactly what each line did.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
