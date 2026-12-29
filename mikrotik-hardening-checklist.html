@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your office router is the front door: 8 MikroTik settings I check first — Mehedi Hasan (MehediRocks)</title>
+<meta name="description" content="Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, shares the 20-minute MikroTik check he runs first: firmware, services, admin accounts, firewall input chain, DNS, backups and logging.">
+<link rel="canonical" href="https://mehedirocks1.github.io/mikrotik-hardening-checklist.html">
+<meta property="og:title" content="Your office router is the front door: 8 MikroTik settings I check first">
+<meta property="og:description" content="The router is where I find the oldest firmware, default services still listening, and the one admin account everybody shares. The 20-minute check I run first.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mehedirocks1.github.io/mikrotik-hardening-checklist.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your office router is the front door: 8 MikroTik settings I check first",
+  "datePublished": "2026-12-29",
+  "author": {
+    "@type": "Person",
+    "name": "Mehedi Hasan",
+    "alternateName": "MehediRocks",
+    "url": "https://mehedirocks1.github.io/",
+    "sameAs": [
+      "https://github.com/mehedirocks1",
+      "https://www.linkedin.com/in/mehediofficials",
+      "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+      "https://infrizo.com"
+    ]
+  }
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.25rem}
+.sub{color:#444;margin-top:0}
+a{color:#0b57d0}
+nav a{margin-right:1rem;font-weight:600}
+h2{margin-top:2rem;font-size:1.25rem}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<nav>
+<a href="https://mehedirocks1.github.io/">Mehedi Hasan (MehediRocks)</a>
+<a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Portfolio</a>
+<a href="https://github.com/mehedirocks1">GitHub</a>
+<a href="https://www.linkedin.com/in/mehediofficials">LinkedIn</a>
+<a href="https://infrizo.com">Infrizo IT Solutions</a>
+</nav>
+<h1>Your office router is the front door: 8 MikroTik settings I check first</h1>
+<p class="sub">By Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh · 29 December 2026</p>
+
+<p>Most small offices lock the front door and then leave the router wide open. In my network audits, the router is where I find the oldest firmware, the default services still listening, and the one admin account everybody shares. Here is the 20-minute check I run first on a MikroTik that carries a business.</p>
+
+<h2>1. Firmware first</h2>
+<p>Check System &gt; Packages and RouterOS updates. Old RouterOS versions carry known, publicly documented vulnerabilities. Update during a maintenance window, then reboot and confirm the version actually changed.</p>
+
+<h2>2. Kill the services you do not use</h2>
+<p>IP &gt; Services: disable telnet, ftp, www and api if you do not need them. Every listening service is a door; keep only the ones you deliberately use, and restrict winbox/ssh to your management network by allowed address.</p>
+
+<h2>3. No default or shared admin</h2>
+<p>Create a named admin account for each person who truly needs it, give it a long unique password, and disable the default admin account. Shared accounts mean you can never answer &ldquo;who changed this rule?&rdquo;</p>
+
+<h2>4. Firewall input chain</h2>
+<p>The router itself should accept management traffic only from your LAN or VPN, never from the internet. Drop invalid connections, and make sure there is an explicit drop at the end of the input chain.</p>
+
+<h2>5. Turn off unused discovery and bandwidth-test servers</h2>
+<p>Neighbour discovery, MAC-server and bandwidth test are helpful on a bench and risky in production. Limit them to the management interface or switch them off.</p>
+
+<h2>6. DNS: do not become an open resolver</h2>
+<p>If &ldquo;Allow Remote Requests&rdquo; is on, make sure firewall rules stop the internet from using your router as a DNS amplifier.</p>
+
+<h2>7. Backups you have actually tested</h2>
+<p>Export the config and take a binary backup, store both off the router, and note the RouterOS version they belong to. An untested backup is a hope, not a plan.</p>
+
+<h2>8. Logging and time</h2>
+<p>Set NTP so timestamps are real, and send logs somewhere you will see them. When something breaks at 2 a.m., the log is the only witness.</p>
+
+<p>None of this needs new hardware. It needs one careful pass, a written note of what you changed, and a calendar reminder to repeat it every quarter.</p>
+
+<p>I build open-source security tools, including a local network auditor that flags exactly these kinds of router and LAN issues: <a href="https://github.com/mehedirocks1/local-network-auditor">github.com/mehedirocks1/local-network-auditor</a>. Run it only on networks you own or are authorized to test.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
