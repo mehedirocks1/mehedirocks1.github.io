@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFA is on, so we are safe — 6 Microsoft 365 settings I still check — Mehedi Hasan (MehediRocks)</title>
+<meta name="description" content="Mehedi Hasan (MehediRocks), network and cybersecurity professional in Dhaka, shares six Microsoft 365 settings to check after MFA: legacy authentication, Global Admins, external forwarding, guest users, sign-in logs and backup.">
+<link rel="canonical" href="https://mehedirocks1.github.io/microsoft-365-mfa-checklist.html">
+<meta property="og:title" content="MFA is on, so we are safe — 6 Microsoft 365 settings I still check">
+<meta property="og:description" content="MFA is the best first step for Microsoft 365, not the last. Legacy auth, Global Admin sprawl, external forwarding, stale guests, sign-in logs and real backup.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mehedirocks1.github.io/microsoft-365-mfa-checklist.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MFA is on, so we are safe — 6 Microsoft 365 settings I still check",
+  "datePublished": "2026-12-30",
+  "author": {
+    "@type": "Person",
+    "name": "Mehedi Hasan",
+    "alternateName": "MehediRocks",
+    "url": "https://mehedirocks1.github.io/",
+    "sameAs": [
+      "https://github.com/mehedirocks1",
+      "https://www.linkedin.com/in/mehediofficials",
+      "https://mehedi-hasan-portfolio-ochre.vercel.app/",
+      "https://infrizo.com"
+    ]
+  }
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1.25rem;line-height:1.65;color:#1a1a1a;background:#fff}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.25rem}
+.sub{color:#444;margin-top:0}
+a{color:#0b57d0}
+nav a{margin-right:1rem;font-weight:600}
+h2{margin-top:2rem;font-size:1.25rem}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem;color:#555;font-size:.95rem}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}.sub{color:#bbb}a{color:#8ab4f8}footer{border-color:#333;color:#aaa}}
+</style>
+</head>
+<body>
+<nav>
+<a href="https://mehedirocks1.github.io/">Mehedi Hasan (MehediRocks)</a>
+<a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">Portfolio</a>
+<a href="https://github.com/mehedirocks1">GitHub</a>
+<a href="https://www.linkedin.com/in/mehediofficials">LinkedIn</a>
+<a href="https://infrizo.com">Infrizo IT Solutions</a>
+</nav>
+<h1>MFA is on, so we are safe — 6 Microsoft 365 settings I still check</h1>
+<p class="sub">By Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh · 30 December 2026</p>
+
+<p>Turning on MFA is the single best step a small business can take for Microsoft 365. It is not the last step. In the tenants I review, MFA is often on while older doors beside it are still open. Here are six settings I check right after MFA.</p>
+
+<h2>1. Legacy authentication</h2>
+<p>Old mail protocols (IMAP, POP, SMTP AUTH with basic auth) can bypass the MFA prompt entirely. If nobody truly needs them, block legacy authentication with a Conditional Access policy or security defaults, then watch the sign-in logs for a week to see who complains.</p>
+
+<h2>2. Who is Global Admin, really?</h2>
+<p>Count the Global Admins. In small tenants I regularly find five, six, seven people — including former staff and a shared &ldquo;admin&rdquo; account. Keep two named admins maximum for daily work, use separate admin accounts from daily mail accounts, and protect them with the strongest MFA you have.</p>
+
+<h2>3. External forwarding rules</h2>
+<p>A compromised mailbox often forwards quietly to an outside address. Check mail flow rules and per-mailbox forwarding, and alert on new external forwarding. This one setting has caught more real incidents for me than any dashboard.</p>
+
+<h2>4. Guest users nobody remembers</h2>
+<p>Review guest accounts in Entra ID. Old vendors, ex-employees and test invites linger for years with access to Teams and SharePoint. Set an access review or simply remove guests who have not signed in for 90 days.</p>
+
+<h2>5. Sign-in logs, once a week</h2>
+<p>You do not need a SOC to look at impossible-travel sign-ins and repeated MFA denials once a week. Ten minutes in the sign-in logs tells you whether someone is knocking on the door.</p>
+
+<h2>6. A backup that is not just the recycle bin</h2>
+<p>Microsoft 365 retention is not a backup. If a mailbox or SharePoint library is deleted and the retention window passes, it is gone. Know your restore window, and test restoring one mailbox before you need it in anger.</p>
+
+<p>None of this needs a bigger licence. It needs one careful pass, a short note of what you changed, and a quarterly reminder to repeat it.</p>
+
+<p>I publish open-source security tools and write about practical network and Microsoft 365 security on <a href="https://github.com/mehedirocks1">GitHub (mehedirocks1)</a>.</p>
+
+<footer>
+Mehedi Hasan (MehediRocks) — Network &amp; Cybersecurity Professional, Dhaka, Bangladesh.<br>
+Portfolio: <a href="https://mehedi-hasan-portfolio-ochre.vercel.app/">mehedi-hasan-portfolio-ochre.vercel.app</a> ·
+GitHub: <a href="https://github.com/mehedirocks1">github.com/mehedirocks1</a> ·
+LinkedIn: <a href="https://www.linkedin.com/in/mehediofficials">linkedin.com/in/mehediofficials</a> ·
+Infrizo: <a href="https://infrizo.com">infrizo.com</a>
+</footer>
+</body>
+</html>
